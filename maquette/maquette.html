@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette — nouvelle interface SDR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0E13}
+a{color:#FFB547}a:hover{color:#FFD08A}
+.wf{background:
+linear-gradient(90deg,transparent 11%,rgba(255,181,71,.55) 11.4%,transparent 12%,transparent 23%,rgba(79,195,247,.5) 23.3%,transparent 23.8%,transparent 41%,rgba(255,181,71,.8) 41.2%,rgba(255,240,200,.9) 41.5%,rgba(255,181,71,.8) 41.8%,transparent 42.2%,transparent 58%,rgba(79,195,247,.35) 58.4%,transparent 59%,transparent 72%,rgba(255,181,71,.4) 72.3%,transparent 72.9%,transparent 86%,rgba(79,195,247,.45) 86.2%,transparent 86.7%),
+repeating-linear-gradient(0deg,rgba(20,40,80,.0) 0 3px,rgba(30,60,120,.35) 3px 4px),
+repeating-linear-gradient(90deg,rgba(40,70,140,.25) 0 2px,rgba(10,20,50,.2) 2px 7px,rgba(50,90,170,.18) 7px 9px),
+#08142A}
+</style>
+</head>
+<body>
+
+<div style="min-height: 100vh; background: #0A0E13; color: #E6EDF3; font-family: Inter, system-ui, sans-serif; box-sizing: border-box">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 32px; border-bottom: 1px solid #1E2733">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #FFB547; display: flex; align-items: center; justify-content: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0E13" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 13v8"/><circle cx="12" cy="11" r="2"/><path d="M7.8 6.8a6 6 0 0 0 0 8.4M16.2 6.8a6 6 0 0 1 0 8.4M5 4a10 10 0 0 0 0 14M19 4a10 10 0 0 1 0 14"/></svg>
+</div>
+<div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: .5px">HB3YQQ <span style="color: #8B98A8; font-weight: 500">KiwiSDR</span></div>
+<div style="font-size: 13px; color: #8B98A8">Vérossaz · JN36lf · 915 m · long-fil 40 m · alimenté au solaire</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: #12301F; color: #6EE7A0; font-size: 13px; font-weight: 600"><span style="width: 8px; height: 8px; border-radius: 50%; background: #6EE7A0"></span>En ligne</span>
+<span style="padding: 8px 12px; border-radius: 999px; background: #151C25; color: #C9D3DE; font-size: 13px">SNR 25 dB</span>
+<span style="padding: 8px 12px; border-radius: 999px; background: #151C25; color: #C9D3DE; font-size: 13px">GPS ✓</span>
+<span style="padding: 8px 12px; border-radius: 999px; background: #151C25; color: #C9D3DE; font-size: 13px">1 / 8 auditeurs</span>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 24px 32px; max-width: 1440px; margin: 0 auto; box-sizing: border-box">
+<main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+<section style="background: #111821; border: 1px solid #1E2733; border-radius: 18px; padding: 24px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<div>
+<div style="font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #8B98A8; margin-bottom: 6px">Fréquence</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 64px; line-height: 1; color: #FFB547">7'074.00<span style="font-size: 24px; color: #8B98A8; margin-left: 10px">kHz</span></div>
+<div style="margin-top: 10px; font-size: 14px; color: #C9D3DE">USB · bande 40m · zone FT8 / BLU</div>
+</div>
+<div style="min-width: 260px; flex: 0 1 320px">
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #8B98A8; margin-bottom: 6px"><span>S-mètre</span><span style="font-family: 'JetBrains Mono', monospace; color: #E6EDF3">S7 · −79 dBm</span></div>
+<div style="display: flex; gap: 3px; height: 22px">
+<div style="flex: 1; border-radius: 2px; background: #6EE7A0"></div><div style="flex: 1; border-radius: 2px; background: #6EE7A0"></div><div style="flex: 1; border-radius: 2px; background: #6EE7A0"></div><div style="flex: 1; border-radius: 2px; background: #6EE7A0"></div><div style="flex: 1; border-radius: 2px; background: #6EE7A0"></div><div style="flex: 1; border-radius: 2px; background: #6EE7A0"></div><div style="flex: 1; border-radius: 2px; background: #6EE7A0"></div><div style="flex: 1; border-radius: 2px; background: #6EE7A0"></div><div style="flex: 1; border-radius: 2px; background: #6EE7A0"></div><div style="flex: 1; border-radius: 2px; background: #6EE7A0"></div><div style="flex: 1; border-radius: 2px; background: #FFB547"></div><div style="flex: 1; border-radius: 2px; background: #FFB547"></div><div style="flex: 1; border-radius: 2px; background: #FFB547"></div><div style="flex: 1; border-radius: 2px; background: #1E2733"></div><div style="flex: 1; border-radius: 2px; background: #1E2733"></div><div style="flex: 1; border-radius: 2px; background: #1E2733"></div><div style="flex: 1; border-radius: 2px; background: #1E2733"></div><div style="flex: 1; border-radius: 2px; background: #1E2733"></div><div style="flex: 1; border-radius: 2px; background: #1E2733"></div><div style="flex: 1; border-radius: 2px; background: #1E2733"></div>
+</div>
+<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8B98A8; margin-top: 4px"><span>1</span><span>3</span><span>5</span><span>7</span><span>9</span><span>+20</span><span>+40</span></div>
+</div>
+</section>
+
+<section style="background: #111821; border: 1px solid #1E2733; border-radius: 18px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; padding: 10px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B98A8; border-bottom: 1px solid #1E2733"><span>7 000</span><span>7 050</span><span style="color: #FFB547">▼ 7 074</span><span>7 100</span><span>7 150</span><span>7 200</span></div>
+<div class="wf" style="height: 300px; position: relative">
+<div style="position: absolute; top: 0; bottom: 0; left: 41.5%; width: 2px; background: #FFB547"></div>
+<div style="position: absolute; top: 12px; left: calc(41.5% + 10px); padding: 4px 8px; border-radius: 6px; background: rgba(10,14,19,.8); font-size: 12px; color: #FFB547; font-family: 'JetBrains Mono', monospace">FT8</div>
+</div>
+</section>
+
+<section style="background: #111821; border: 1px solid #1E2733; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #8B98A8; width: 72px">Bandes</span>
+<button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif; background: #0D131B; color: #C9D3DE; border: 1px solid #2A3644">160m</button><button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif; background: #0D131B; color: #C9D3DE; border: 1px solid #2A3644">80m</button><button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif; background: #FFB547; color: #0A0E13; border: 1px solid #FFB547">40m</button><button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif; background: #0D131B; color: #C9D3DE; border: 1px solid #2A3644">30m</button><button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif; background: #0D131B; color: #C9D3DE; border: 1px solid #2A3644">20m</button><button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif; background: #0D131B; color: #C9D3DE; border: 1px solid #2A3644">17m</button><button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif; background: #0D131B; color: #C9D3DE; border: 1px solid #2A3644">15m</button><button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif; background: #0D131B; color: #C9D3DE; border: 1px solid #2A3644">10m</button><button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif; background: #0D131B; color: #C9D3DE; border: 1px solid #2A3644">CB</button><button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif; background: #0D131B; color: #C9D3DE; border: 1px solid #2A3644">Radiodiff.</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #8B98A8; width: 72px">Mode</span>
+<button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif; background: #0D131B; color: #C9D3DE; border: 1px solid #2A3644">AM</button><button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif; background: #0D131B; color: #C9D3DE; border: 1px solid #2A3644">SAM</button><button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif; background: #0D131B; color: #C9D3DE; border: 1px solid #2A3644">LSB</button><button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif; background: #FFB547; color: #0A0E13; border: 1px solid #FFB547">USB</button><button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif; background: #0D131B; color: #C9D3DE; border: 1px solid #2A3644">CW</button><button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif; background: #0D131B; color: #C9D3DE; border: 1px solid #2A3644">NBFM</button><button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: Inter, sans-serif; background: #0D131B; color: #C9D3DE; border: 1px solid #2A3644">DRM</button>
+<div style="flex: 1 1 200px; display: flex; align-items: center; gap: 12px; justify-content: flex-end">
+<label for="vol" style="font-size: 13px; color: #8B98A8">Volume</label>
+<input id="vol" type="range" min="0" max="100" value="70" style="width: 160px; accent-color: #FFB547">
+<button type="button" style="height: 44px; padding: 0 20px; border-radius: 12px; border: none; background: #FFB547; color: #0A0E13; font-weight: 600; font-size: 14px; cursor: pointer">▶ Écouter</button>
+</div>
+</div>
+</section>
+</main>
+
+<aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section style="background: #111821; border: 1px solid #1E2733; border-radius: 18px; padding: 20px">
+<h2 style="margin: 0 0 14px; font-family: 'Space Grotesk', sans-serif; font-size: 17px">En ce moment</h2>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: #0D131B">
+<div style="width: 36px; height: 36px; border-radius: 50%; background: #1E3A5F; color: #4FC3F7; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px">F4</div>
+<div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 14px">F4ABC</div><div style="font-size: 12px; color: #8B98A8">France · 7 074 kHz USB</div></div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6EE7A0">12 min</span>
+</div>
+</section>
+
+<section style="background: #111821; border: 1px solid #1E2733; border-radius: 18px; padding: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px">Journal des connexions</h2><span style="font-size: 12px; color: #8B98A8">24 h</span></div>
+
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid #1A222D; font-size: 13px">
+<span style="font-family: 'JetBrains Mono', monospace; color: #8B98A8">17:21</span>
+<span style="min-width: 0"><b style="font-weight: 600">F4ABC</b> <span style="color: #8B98A8">· France</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; color: #C9D3DE">7074</span>
+</div>
+
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid #1A222D; font-size: 13px">
+<span style="font-family: 'JetBrains Mono', monospace; color: #8B98A8">16:58</span>
+<span style="min-width: 0"><b style="font-weight: 600">Martin</b> <span style="color: #8B98A8">· Suisse</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; color: #C9D3DE">27005</span>
+</div>
+
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid #1A222D; font-size: 13px">
+<span style="font-family: 'JetBrains Mono', monospace; color: #8B98A8">16:12</span>
+<span style="min-width: 0"><b style="font-weight: 600">DL2XYZ</b> <span style="color: #8B98A8">· Allemagne</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; color: #C9D3DE">14074</span>
+</div>
+
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid #1A222D; font-size: 13px">
+<span style="font-family: 'JetBrains Mono', monospace; color: #8B98A8">15:40</span>
+<span style="min-width: 0"><b style="font-weight: 600">I1ABC</b> <span style="color: #8B98A8">· Italie</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; color: #C9D3DE">7100</span>
+</div>
+
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid #1A222D; font-size: 13px">
+<span style="font-family: 'JetBrains Mono', monospace; color: #8B98A8">14:05</span>
+<span style="min-width: 0"><b style="font-weight: 600">Anonyme</b> <span style="color: #8B98A8">· Belgique</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; color: #C9D3DE">6070</span>
+</div>
+
+</section>
+
+<section style="background: #111821; border: 1px solid #1E2733; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px">Livre d'or</h2>
+
+<div style="padding: 12px; border-radius: 12px; background: #0D131B">
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #8B98A8; margin-bottom: 4px"><b style="color: #FFB547; font-weight: 600">DL2XYZ</b><span>hier</span></div>
+<div style="font-size: 14px; line-height: 1.45; color: #E6EDF3">Superbe réception sur 40 m, merci pour l’accès !</div>
+</div>
+
+<div style="padding: 12px; border-radius: 12px; background: #0D131B">
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #8B98A8; margin-bottom: 4px"><b style="color: #FFB547; font-weight: 600">F4ABC</b><span>il y a 3 j</span></div>
+<div style="font-size: 14px; line-height: 1.45; color: #E6EDF3">Très propre la nuit, top pour comparer avec mon antenne.</div>
+</div>
+
+<label for="call" style="font-size: 12px; color: #8B98A8">Ton indicatif ou prénom</label>
+<input id="call" type="text" placeholder="HB9…" style="height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #2A3644; background: #0D131B; color: #E6EDF3; font-size: 14px">
+<label for="msg" style="font-size: 12px; color: #8B98A8">Ton message</label>
+<textarea id="msg" rows="3" placeholder="Reçu 5/9 depuis…" style="padding: 10px 12px; border-radius: 10px; border: 1px solid #2A3644; background: #0D131B; color: #E6EDF3; font-size: 14px; font-family: inherit; resize: vertical"></textarea>
+<button type="button" style="height: 44px; border-radius: 10px; border: 1px solid #FFB547; background: transparent; color: #FFB547; font-weight: 600; font-size: 14px; cursor: pointer">Laisser un message</button>
+</section>
+</aside>
+</div>
+</div>
+</body>
+</html>

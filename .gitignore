@@ -1,0 +1,11 @@
+# Secrets et données : ne jamais publier
+sdr/config.php
+sdr/data/*
+!sdr/data/index.html
+*.sqlite
+*.sqlite-*
+
+# Sorties de construction et de test
+out/
+tests/shots/
+node_modules/
