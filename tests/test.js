@@ -76,7 +76,8 @@ function install(window) {
   window.eval(FSKJS); window.eval(TCJS); window.console.log = () => {};
   window.__tdoaQ = []; window.__tdoaPolls = 0;
   window.TextDecoder = TextDecoder; window.TextEncoder = TextEncoder;
-  try { window.localStorage.setItem('sdr_unit', 'khz'); } catch (e) {}
+  try { window.localStorage.setItem('sdr_unit', 'khz'); window.localStorage.setItem('sdr_lang', 'fr'); } catch (e) {}
+  window.eval(fs.readFileSync(require('path').join(require('path').dirname(process.argv[2]), 'i18n.js'), 'utf8'));
   window.HTMLCanvasElement.prototype.getContext = function () { return this.__ctx || (this.__ctx = new FakeCtx(this)); };
   window.AudioContext = class {
     constructor() { this.currentTime = 0; this.destination = {}; this.state = 'running'; this.pushed = 0; window.__audio = this; }
@@ -797,6 +798,20 @@ function install(window) {
   check('owrx ws url', w.__WS.all.some((x) => x.url === 'wss://owrx.test/ws/'));
   { const msgs = [...d.querySelectorAll('#book .msg')];
     check('guestbook: reply shown under its message, escaped', msgs.length === 2 && /Réponse de HB3YQQ/.test(msgs[0].querySelector('.rep').textContent) && /Merci, 73 de HB3YQQ <i>!<\/i>/.test(msgs[0].querySelector('.rep p').textContent) && !msgs[0].querySelector('.rep i') && !msgs[1].querySelector('.rep'), msgs.map((m) => m.textContent).join(' | ')); }
+  // ---- languages ----
+  { const sel = $('langSel'), joinTxt = () => d.querySelector('#overlay .btn').textContent;
+    check('language selector: 6 languages, French kept', sel.options.length === 6 && sel.value === 'fr' && !!$('langSel').closest('.brandbtns'));
+    const muteFr = $('mute').textContent, bookFr = $('bookBtn').textContent, bookTitleFr = $('bookBtn').title;
+    sel.value = 'en'; sel.dispatchEvent(new w.Event('change')); await sleep(30);
+    check('English: buttons, titles and welcome translated', $('mute').textContent === 'Mute' && $('bookBtn').textContent === 'Guestbook' && $('bookBtn').title === 'Open the guestbook' && joinTxt() === '▶ Listen' && d.documentElement.lang === 'en', $('mute').textContent + ' | ' + $('bookBtn').textContent + ' | ' + joinTxt());
+    w.eval("note('Scan arrêté : récepteur changé.')"); await sleep(20);
+    check('English: messages written later are translated too', /Scan stopped: receiver changed\./.test($('note').textContent), $('note').textContent);
+    check('English: guestbook messages and call signs left as written', /Super récepteur/.test(d.querySelector('#book .msg p').textContent) && d.querySelector('#book .msg b').textContent === 'F4XYZ');
+    check('English: country names from the browser', w.eval("I18N.tx('Suisse')") === 'Switzerland' && w.eval("I18N.tx('Angleterre')") === 'England', w.eval("I18N.tx('Suisse')"));
+    sel.value = 'de'; sel.dispatchEvent(new w.Event('change')); await sleep(30);
+    check('German: switch from English', $('mute').textContent === 'Stumm' && $('bookBtn').textContent === 'Gästebuch', $('mute').textContent);
+    sel.value = 'fr'; sel.dispatchEvent(new w.Event('change')); await sleep(30);
+    check('back to French: original texts restored', $('mute').textContent === muteFr && $('bookBtn').textContent === bookFr && $('bookBtn').title === bookTitleFr && joinTxt() === '▶ Écouter' && w.localStorage.getItem('sdr_lang') === 'fr', $('mute').textContent + ' | ' + $('bookBtn').textContent); }
   // ---- phone asleep / back ----
   check('screen kept on while listening (wake lock taken)', w.__locks >= 1 && !$('wakeBtn').hidden && $('wakeBtn').getAttribute('aria-pressed') === 'true', String(w.__locks));
   { const before = w.__WS.all.filter((x) => x.kind === 'owrx').length, f0 = $('freq').value;

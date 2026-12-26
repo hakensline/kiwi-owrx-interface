@@ -30,6 +30,9 @@ listener log, visit map and guestbook. Plain HTML/JS + PHP/SQLite. Documentation
 - **Téléphone** : page installable comme une appli, écran gardé allumé pendant l'écoute, reconnexion automatique
   au réveil et bouton « Reprendre l'écoute ».
 - **Partage** d'un lien (et QR code) vers ce qu'on écoute, enregistrement WAV.
+- **Six langues** pour les auditeurs : français, anglais, italien, allemand, portugais et espagnol. La langue du
+  navigateur est choisie au premier passage, puis un sélecteur dans l'en-tête permet d'en changer (choix retenu).
+  Seule l'interface est traduite : indicatifs, messages du livre d'or, textes décodés et fréquences restent tels quels.
 - **Côté serveur** (`api.php`) : liste des auditeurs « en ce moment », livre d'or modéré, propagation (hamqsl.com),
   spots DX (HamQTH), relais TDoA vers kiwisdr.com.
 - **Page admin** (`admin.php`, protégée par mot de passe) :
@@ -96,6 +99,10 @@ Le nom, le lieu et le locator de la station se règlent dans l'assistant (`STATI
   ```
 - `tools/build-timecode.py` reconstruit `sdr/timecode.js` à partir des sources du KiwiSDR
   ([Beagle_SDR_GPS](https://github.com/jks-prv/Beagle_SDR_GPS)).
+- `sdr/i18n.js` : les traductions (texte français affiché → EN, IT, DE, PT, ES), chargées seulement quand une autre
+  langue que le français est choisie. Il est produit à partir des listes de `tools/i18n/` ; pour corriger une
+  traduction, modifie la liste puis régénère le fichier (`python3 tools/i18n/build_i18n.py`). Un texte absent des
+  listes reste simplement en français.
 - `tests/test.js` : banc de test de la page dans jsdom, avec de faux KiwiSDR et OpenWebRX+ (WebSocket simulés).
 
   ```sh
@@ -115,5 +122,11 @@ Ce projet est sous licence **GNU GPL v3** (voir [`LICENSE`](LICENSE)), parce qu'
 - fonds de carte © contributeurs [OpenStreetMap](https://www.openstreetmap.org/copyright) ;
 - merci aux projets [KiwiSDR](https://github.com/jks-prv/Beagle_SDR_GPS) et
   [OpenWebRX+](https://github.com/luarvique/openwebrx), dont l'interface parle les protocoles.
+
+## Contributeurs
+
+- **HB3YQQ / CHOCO69** — idée, station, tests sur le terrain et maintenance.
+- **Claude** (assistant IA d'[Anthropic](https://www.anthropic.com/)) — développement de l'interface, de l'API,
+  de la page admin, de l'assistant d'installation et des traductions, avec HB3YQQ.
 
 73 de HB3YQQ
