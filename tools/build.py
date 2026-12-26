@@ -19,7 +19,7 @@ assert html.count('__VERSION__') == 3, 'APP_VERSION and the two ?v= must be ther
 digest = hashlib.sha1(html.encode() + (src / 'fsk.js').read_bytes() + (src / 'timecode.js').read_bytes() + (src / 'api.php').read_bytes()).hexdigest()[:7]
 version = datetime.datetime.now(ZoneInfo('Europe/Zurich')).strftime('%Y%m%d-%H%M') + '-' + digest
 page = html.replace('__VERSION__', version)
-for folder, files in (('sdr', ['fsk.js', 'timecode.js', 'api.php', 'admin.php']), ('sdr-beta', ['fsk.js', 'timecode.js'])):
+for folder, files in (('sdr', ['fsk.js', 'timecode.js', 'api.php', 'admin.php', 'setup.php', 'config.sample.php']), ('sdr-beta', ['fsk.js', 'timecode.js'])):
     d = out / folder
     if d.exists(): shutil.rmtree(d)
     d.mkdir(parents=True)

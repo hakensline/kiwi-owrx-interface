@@ -1,6 +1,14 @@
 <?php
 declare(strict_types=1);
-require __DIR__ . '/config.php';
+// first launch: no config.php yet -> the page shows the way to setup.php
+$CFG_FILE = is_file(__DIR__ . '/config.php') ? __DIR__ . '/config.php' : (is_file(__DIR__ . '/data/config.php') ? __DIR__ . '/data/config.php' : null);
+if (!$CFG_FILE) {
+    header('Content-Type: application/json; charset=utf-8');
+    http_response_code(503);
+    echo json_encode(['error' => 'setup', 'setup' => 'setup.php']);
+    exit;
+}
+require $CFG_FILE;
 // Journal: a visit stays LOG_KEEP_MIN minutes after the visitor's last sign of life, then it is deleted from the database.
 // (Can be changed in config.php: const LOG_KEEP_MIN = 30;)
 if (!defined('LOG_KEEP_MIN')) define('LOG_KEEP_MIN', 30);
@@ -334,7 +342,9 @@ try {
                 'ws' => $s['ws'], 'wss' => $s['wss'] ?? '', 'native' => $s['native'], 'defaultFreq' => $s['defaultFreq'] ?? null,
                 'smeter_offset' => (float)($s['smeter_offset'] ?? 0),
             ], SOURCES);
-            out(['sources' => $src, 'keep_min' => LOG_KEEP_MIN]);
+            // the station's name, place and locator (setup.php writes them; without them the page keeps its own)
+            $station = defined('STATION_NAME') ? ['name' => STATION_NAME, 'place' => defined('STATION_PLACE') ? STATION_PLACE : '', 'loc' => defined('STATION_LOC') ? STATION_LOC : ''] : null;
+            out(['sources' => $src, 'keep_min' => LOG_KEEP_MIN, 'station' => $station]);
 
         case 'join':
             $call = cleanCall($in['callsign'] ?? '');

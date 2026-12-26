@@ -42,10 +42,23 @@ listener log, visit map and guestbook. Plain HTML/JS + PHP/SQLite. Documentation
 1. Copie le dossier `sdr/` sur ton serveur web (sur un Synology : dans le partage `web`, donc `web/sdr/`).
 2. PHP 8 avec les extensions **pdo_sqlite** et **sqlite3**. Pour la propagation, les spots DX, le TDoA et la carte
    des visites, PHP doit pouvoir sortir sur Internet en https (**curl** ou **openssl**). `api.php?a=diag` fait le point.
-3. Copie `sdr/config.sample.php` en `sdr/config.php` et remplis-le : adresses de tes récepteurs, nom aléatoire
-   de la base, empreinte du mot de passe admin, sel secret. Les commandes pour générer chaque valeur sont dans le fichier.
-4. Donne au serveur web le droit d'écriture sur `sdr/data/` (la base SQLite y est créée toute seule).
-5. Ouvre `https://ton-site/sdr/`, et `https://ton-site/sdr/admin.php` pour l'administration.
+3. Donne au serveur web le droit d'écriture sur `sdr/data/` (sur un Synology : File Station > clic droit sur `data` >
+   Propriétés > Permissions, utilisateur **http**).
+4. **Depuis ton réseau local**, ouvre `http://adresse-du-serveur/sdr/setup.php` : l'assistant demande le nom, le lieu
+   et le locator de la station, l'adresse IP de ton KiwiSDR et de ton OpenWebRX+ (avec un bouton pour **tester**
+   qu'ils répondent), leurs adresses publiques éventuelles et le mot de passe admin. Il écrit `config.php` tout seul
+   (mot de passe enregistré sous forme d'empreinte, sel et nom de base tirés au hasard), puis se verrouille.
+5. Ouvre `https://ton-site/sdr/` pour écouter, et `https://ton-site/sdr/admin.php` pour l'administration.
+
+![Assistant de configuration](docs/setup.png)
+
+- L'assistant ne s'ouvre que **depuis le réseau local**, et seulement **tant que `config.php` n'existe pas** :
+  personne sur Internet ne peut configurer ton installation avant toi, ni changer une installation faite.
+- Si le serveur web ne peut pas écrire dans le dossier de la page (cas habituel sur un Synology), `config.php` est
+  placé dans `data/` : un fichier PHP qui ne contient que des réglages n'affiche rien, même appelé depuis le web.
+- Pour changer la configuration plus tard : modifie `config.php` à la main (tout est commenté dans
+  `config.sample.php`), ou supprime-le et rouvre l'assistant.
+- Sans l'assistant : copie `config.sample.php` en `config.php` et remplis-le.
 
 ### https et proxy inversé
 
@@ -57,7 +70,7 @@ avec En-tête personnalisé > Créer > WebSocket, et un certificat qui couvre ce
 
 ### Sécurité
 
-- **Ne publie jamais `config.php`** (il est dans `.gitignore`) : il contient l'empreinte du mot de passe et le sel.
+- **Ne publie jamais `config.php`** (ni `data/`, tous deux dans `.gitignore`) : il contient l'empreinte du mot de passe et le sel.
 - **Nom de base aléatoire** : nginx (dont Web Station) ignore les `.htaccess`, donc une base au nom connu
   pourrait se télécharger. Encore mieux : mettre `DB_PATH` dans un dossier hors du site.
 - Tout ce qui est dans le dossier publié est lisible depuis Internet, même les fichiers qui commencent par un point :
@@ -69,9 +82,8 @@ avec En-tête personnalisé > Créer > WebSocket, et un certificat qui couvre ce
 
 ### Adapter à ta station
 
-Le nom de la station, sa description et son locator apparaissent dans `sdr/index.html` (titre, en-tête, accueil,
-signature des réponses du livre d'or) et dans `sdr/admin.php` (point de la station sur la carte, `fromLoc('JN36lf')`).
-Cherche « HB3YQQ » et « JN36lf » et remplace-les par les tiens.
+Le nom, le lieu et le locator de la station se règlent dans l'assistant (`STATION_NAME`, `STATION_PLACE`,
+`STATION_LOC` dans `config.php`) : ils remplacent ceux de la station d'origine dans la page, l'admin et la carte.
 
 ## Développement
 

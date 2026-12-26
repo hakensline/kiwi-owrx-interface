@@ -1,6 +1,7 @@
 <?php
 // ===== Configuration de l'interface SDR =====
-// Copie ce fichier en config.php (dans le même dossier) et adapte-le.
+// Le plus simple : ouvre setup.php depuis ton réseau local, il écrit config.php pour toi.
+// Sinon, copie ce fichier en config.php (dans le même dossier) et adapte-le.
 // config.php contient tes secrets : ne le publie jamais (il est dans .gitignore).
 
 // Récepteurs proposés dans l'interface.

@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
-require __DIR__ . '/config.php';
+$CFG_FILE = is_file(__DIR__ . '/config.php') ? __DIR__ . '/config.php' : (is_file(__DIR__ . '/data/config.php') ? __DIR__ . '/data/config.php' : null);
+if (!$CFG_FILE) { header('Location: setup.php'); exit; }   // first launch
+require $CFG_FILE;
 // page privée : pas d'affichage dans une autre page, pas de cache, pas d'indexation
 header('X-Frame-Options: DENY');
 header("Content-Security-Policy: frame-ancestors 'none'");
@@ -107,7 +109,7 @@ if ($ok) {
 }
 ?><!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin HB3YQQ / CHOCO69 SDR</title>
+<title>Admin <?= h(defined('STATION_NAME') ? STATION_NAME : 'HB3YQQ / CHOCO69') ?> SDR</title>
 <link rel="stylesheet" href="lib/leaflet.css">
 <style>
 body{margin:0;background:#0A0E13;color:#E6EDF3;font:14px Inter,system-ui,sans-serif;padding:24px}
@@ -203,7 +205,9 @@ $btn = function (array $m, string $act, string $label, string $cls) {
     const r = Math.PI / 180, d = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2;
     return Math.round(12742 * Math.asin(Math.sqrt(d)));
   }
-  const HOME = fromLoc('JN36lf');
+  const HOME = fromLoc(<?= json_encode(defined('STATION_LOC') && preg_match('/^[A-R]{2}\d{2}([a-x]{2})?$/i', STATION_LOC) ? STATION_LOC : 'JN36lf') ?>);
+  const STATION = <?= json_encode(defined('STATION_NAME') ? STATION_NAME : 'HB3YQQ / CHOCO69', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+  const PLACE = <?= json_encode(defined('STATION_NAME') ? trim((defined('STATION_PLACE') ? STATION_PLACE : '') . ' · ' . (defined('STATION_LOC') ? STATION_LOC : ''), ' ·') : 'Vérossaz · JN36lf', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
   const col = (t) => { const h = (NOW - t) / 3600; return h < 1 ? '#FF5A5A' : h < 24 ? '#FFB547' : h < 168 ? '#FFE066' : '#5AA9FF'; };
   const when = (t) => { const d = new Date(t * 1000), p = (n) => String(n).padStart(2, '0'); return p(d.getDate()) + '.' + p(d.getMonth() + 1) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); };
   const dur = (v) => { const m = Math.max(1, Math.round((v.last - v.started) / 60)); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0'); };
@@ -216,7 +220,7 @@ $btn = function (array $m, string $act, string $label, string $cls) {
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 12, referrerPolicy: 'strict-origin-when-cross-origin',
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   const layer = L.layerGroup().addTo(map);
-  L.circleMarker(HOME, { radius: 7, color: '#fff', weight: 2, fillColor: '#6EE7A0', fillOpacity: 1 }).bindPopup('<b>HB3YQQ / CHOCO69</b><br>Vérossaz · JN36lf').addTo(map);
+  L.circleMarker(HOME, { radius: 7, color: '#fff', weight: 2, fillColor: '#6EE7A0', fillOpacity: 1 }).bindPopup('<b>' + esc(STATION) + '</b><br>' + esc(PLACE)).addTo(map);
 
   function show(hours) {
     const list = V.filter((v) => !hours || v.started >= NOW - hours * 3600);
